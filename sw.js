@@ -1,5 +1,5 @@
 // Provoz bez internetu: nejdřív síť (aby se projevily opravy), bez signálu uložená kopie.
-const V = 'cyklus-fb88d10c49b329fd73ba761c', F = ['./', 'index.html', 'zamek.js', 'app.sifra', 'manifest.webmanifest', 'ikona-180.png', 'ikona-192.png', 'ikona-512.png'];
+const V = 'cyklus-07f38898850d1a93e00e575e', F = ['./', 'index.html', 'zamek.js', 'app.sifra', 'manifest.webmanifest', 'ikona-180.png', 'ikona-192.png', 'ikona-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(F)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('cyklus-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
